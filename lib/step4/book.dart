@@ -19,10 +19,21 @@ class Book {
   /// 예: {"key": "/works/OL82563W", "title": "...", "author_name": ["J. K. Rowling"],
   ///      "first_publish_year": 1997, "cover_i": 15155833}
   /// API 응답에는 빠진 값이 많으므로 모든 필드를 null일 수 있다고 보고 읽는다.
+  /// title은 작품의 대표 제목이라 원서 제목(예: Le petit prince)이 온다.
+  /// 한국어로 검색해 한국어판이 맞았다면 그 판의 제목(예: 어린 왕자)을 대신 쓴다.
   factory Book.fromJson(Map<String, dynamic> json) {
-    final title = json['title'] as String? ?? '제목 없음';
+    final workTitle = json['title'] as String? ?? '제목 없음';
     final authors = json['author_name'] as List<dynamic>?;
-    final key = json['key'] as String? ?? title;
+    final key = json['key'] as String? ?? workTitle;
+
+    // 검색어와 맞은 판: {"editions": {"docs": [{"title": "어린 왕자"}]}}
+    final editions = json['editions'] as Map<String, dynamic>?;
+    final editionDocs = editions?['docs'] as List<dynamic>?;
+    final editionTitle = (editionDocs == null || editionDocs.isEmpty)
+        ? null
+        : (editionDocs.first as Map<String, dynamic>)['title'] as String?;
+    final hasKorean = RegExp(r'[가-힣]');
+    final title = (editionTitle != null && hasKorean.hasMatch(editionTitle)) ? editionTitle : workTitle;
 
     return Book(
       id: key.replaceFirst('/works/', ''),

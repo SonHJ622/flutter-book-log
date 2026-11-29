@@ -36,6 +36,14 @@ class _BookListPageState extends State<BookListPage> {
     final query = _searchController.text.trim();
     if (query.isEmpty) return;
 
+    // 짧은 검색어는 서버가 거절하므로 보내기 전에 알려 준다.
+    if (query.length < minQueryLength) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('검색어는 세 글자 이상 입력해 주세요.')),
+      );
+      return;
+    }
+
     // 중요: Future는 여기(버튼을 눌렀을 때)서 한 번만 만든다.
     // build 안에서 searchBooks()를 부르면 화면이 다시 그려질 때마다 API를 또 호출한다.
     // (AI가 자주 만드는 실수)
@@ -62,7 +70,7 @@ class _BookListPageState extends State<BookListPage> {
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => _search(),
             decoration: InputDecoration(
-              hintText: '책 제목이나 저자 검색 (영어 제목이 결과가 많아요)',
+              hintText: '책 제목이나 저자 검색 (세 글자 이상)',
               prefixIcon: const Icon(Icons.search),
               suffixIcon: _searchFuture == null
                   ? null
@@ -100,7 +108,7 @@ class _BookListPageState extends State<BookListPage> {
         // 3) 결과가 비었을 때
         final books = snapshot.data ?? [];
         if (books.isEmpty) {
-          return const _Message('검색 결과가 없어요.\n영어 제목이나 저자 이름으로도 찾아보세요.');
+          return const _Message('검색 결과가 없어요.\n띄어쓰기까지 제목과 같아야 찾을 수 있어요.\n(예: 어린 왕자 / 어린왕자) 영어 제목이나 저자 이름으로도 찾아보세요.');
         }
         // 4) 결과 목록
         return _buildList(books, header: '검색 결과 ${books.length}권');

@@ -7,14 +7,20 @@ import 'package:http/http.dart' as http;
 
 import 'book.dart';
 
+/// Open Library는 세 글자보다 짧은 검색어를 거절한다(상태 코드 422).
+const minQueryLength = 3;
+
 /// 검색어로 책을 찾는다.
 /// JS로 쓰면: const res = await fetch(url); const json = await res.json();
+/// Open Library는 띄어쓰기로 나뉜 단어 단위로 찾는다. '어린왕'처럼 단어 일부로는 못 찾고,
+/// '어린 왕자'와 '어린왕자'도 서로 다른 결과가 나온다.
 Future<List<Book>> searchBooks(String query) async {
   final uri = Uri.https('openlibrary.org', '/search.json', {
     'q': query,
     'limit': '20',
-    // 필요한 필드만 받으면 응답이 작고 빠르다
-    'fields': 'key,title,author_name,first_publish_year,cover_i',
+    // 필요한 필드만 받으면 응답이 작고 빠르다.
+    // editions.title: 검색어와 맞은 판(번역본)의 제목. 한국어 제목을 보여 줄 때 쓴다.
+    'fields': 'key,title,author_name,first_publish_year,cover_i,editions,editions.title',
   });
 
   final response = await http.get(uri);
