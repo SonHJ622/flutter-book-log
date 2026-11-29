@@ -1,7 +1,6 @@
 // 코드 리뷰용: AI가 만든 "책 검색 기능" (step3에 검색을 추가한 버전)
 // 실행은 잘 되지만 문제가 5개 숨어 있어요. 찾아보세요!
 // 실행: flutter run -d chrome -t review/main.dart
-// 정답: review/ANSWERS.md (수업 전에는 학생에게 보여 주지 않기)
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
