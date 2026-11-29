@@ -53,6 +53,15 @@ test/widget_test.dart       담기 → 읽음 → 메모 흐름 테스트 (flutt
 
 step끼리 비교해 보면 무엇이 바뀌었는지 바로 보여요. VS Code에서 두 파일을 선택하고 오른쪽 클릭 → "Compare Selected"를 누르면 돼요.
 
+## 코드 리뷰 활동 (2차)
+
+`review/main.dart`는 AI가 만든 것처럼 꾸민 코드예요. 실행은 잘 되지만 문제가 숨어 있어요. 수업 시간에 같이 찾아봐요.
+일부러 넣은 문제가 있어서 `flutter analyze`를 실행하면 이 파일에서 1건이 나와요.
+
+```bash
+flutter run -d chrome -t review/main.dart
+```
+
 ## AI 규칙 파일
 
 `templates/AGENTS.md`는 AI 코딩 도구에게 주는 규칙 예시예요.
