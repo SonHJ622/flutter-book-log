@@ -1,0 +1,13 @@
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # 수업용: const를 붙일 수 있는 곳을 알려 준다 (성능 + 습관)
+    prefer_const_constructors: true
+    prefer_const_literals_to_create_immutables: true
